@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tor Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+</head>
+
+<body class="dark-theme">
+
+  <div class="layout">
+    <header class="app-header">
+      <div class="logo">
+        <div>
+          <div class="logo-name">hopmap</div>
+          <div class="logo-sub">Tor Circuit Monitor</div>
+        </div>
+      </div>
+      <div class="header-right">
+        <div class="status-pill">
+          <span class="status-dot" id="statusDot"></span>
+          <span id="statusText">Connecting…</span>
+        </div>
+        <div class="theme-btn" id="themeToggleBtn" title="Switch Theme">🌙</div>
+        <button class="btn" id="newIdBtn">🔄 New Identity</button>
+        <button class="btn btn-primary" id="refreshBtn" onclick="loadCircuits()">
+          <span id="refreshIcon">⟳</span> Refresh
+        </button>
+      </div>
+    </header>
+
+    <div class="map-area">
+      <div id="map"></div>
+    </div>
+
+    <div class="bottom-panel">
+
+      <div class="panel-circuits">
+        <div class="panel-title">
+          <span>Circuits</span>
+          <span id="circuitCount" style="color:var(--blue);font-size:11px;margin-left:8px;"></span>
+        </div>
+        <div class="circuit-list-scroll" id="circuitsList"></div>
+      </div>
+
+      <div class="panel-details">
+        <div class="panel-title">
+          <span>Node Telemetry</span>
+        </div>
+        <div class="details-body" id="detailsBody">
+          <div class="detail-empty">Select a circuit to inspect relay nodes.</div>
+        </div>
+      </div>
+
+      <div class="panel-security">
+        <div class="panel-title">Network Path Integrity</div>
+        <div class="security-body" style="flex:1; display:flex; flex-direction:column;">
+          <div id="securityEmpty" class="detail-empty" style="font-size: 11px; padding: 10px; margin:auto;">
+            Select an active circuit to analyze correlation vulnerabilities.
+          </div>
+          <div id="securityContent"
+            style="display: none; flex-direction: column; align-items: center; justify-content: center; height: 100%; width: 100%; padding: 12px; gap: 8px;">
+            <div class="as-score-circle-wrap">
+              <svg class="progress-ring" width="80" height="80">
+                <circle class="progress-ring__background" stroke="var(--border)" stroke-width="6" fill="transparent"
+                  r="32" cx="40" cy="40" />
+                <circle class="progress-ring__circle" stroke="var(--blue)" stroke-width="6" fill="transparent" r="32"
+                  cx="40" cy="40" />
+              </svg>
+              <div class="as-score-text" id="asScoreText">—</div>
+            </div>
+            <div class="as-score-label" id="asScoreLabel">—</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div id="toast"></div>
+
+  <script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+
+</body>
+
+</html>
